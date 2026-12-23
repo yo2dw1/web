@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sinar — Personal Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><a href="/">Sinar</a></h1>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#social">Social</a></li>
+      </ul>
+    </nav>
+    <button id="theme-toggle" aria-label="Ganti tema">🌓</button>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>Tentang</h2>
+      <p>Website pribadi dengan tema yang bisa diganti.</p>
+    </section>
+
+    <section id="projects">
+      <h2>Proyek</h2>
+      <ul>
+        <li>Proyek 1</li>
+        <li>Proyek 2</li>
+      </ul>
+    </section>
+
+    <section id="social">
+      <h2>Sosial Media</h2>
+      <ul>
+        <li><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+
+    // Theme states: 'light', 'dark', 'sinar', 'iphone', 'ipad', 'android'
+    const themes = {
+      light: '--bg:#fff;--text:#000;--accent:#333',
+      dark: '--bg:#111;--text:#eee;--accent:#fff',
+      sinar: '--bg:#ffd2a8;--text:#b22222;--accent:#ff6b35',
+      iphone: '--bg:#000000;--text:#ffffff;--accent:#007aff',
+      ipad: '--bg:#000000;--text:#ffffff;--accent:#f78a42',
+      android: '--bg:#3FA9E2;--text:#ffffff;--accent:#ff3b30',
+    };
+
+    function setTheme(key) {
+      const vars = themes[key] || themes.light;
+      Object.assign(html.style, vars.split(';').reduce((acc, cur) => {
+        const [k, v] = cur.split(':');
+        if (k && v) acc[k.trim()] = v.trim();
+        return acc;
+      }, {}));
+      localStorage.setItem('theme', key);
+    }
+
+    // Load saved theme or system preference
+    const saved = localStorage.getItem('theme');
+    if (saved) setTheme(saved);
+    else setTheme(prefersDark.matches ? 'dark' : 'light');
+
+    // Theme toggle button
+    themeToggle.addEventListener('click', () => {
+      const current = Object.keys(themes).find(k => {
+        const style = html.getAttribute('style') || '';
+        return style.includes(k);
+      }) || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      setTheme(next);
+    });
+  </script>
+</body>
+</html>
